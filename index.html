@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semidang Putramandiri - Insurance & Suretyship Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-gold: #d4af37;
+            --accent-blue: #2d74b4;
+            --light-blue: #e8f2fc;
+            --light-gray: #f8f9fa;
+            --dark-gray: #2d3748;
+            --white: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation - Mobile First */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 0.8rem 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            margin-right: 8px;
+            color: var(--secondary-gold);
+            font-size: 1.6rem;
+        }
+
+        .nav-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            flex-direction: column;
+            padding: 1.5rem 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            z-index: 999;
+        }
+
+        .nav-menu.active {
+            display: flex;
+            animation: slideDown 0.4s ease;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            margin: 0.2rem 1rem;
+            border-radius: 12px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .nav-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-toggle:hover {
+            background: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--white);
+            margin: 2px 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Hero Section - Updated with City Background */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.9)), 
+                        url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 7rem 5% 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 100%;
+            animation: fadeInUp 1s ease;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--secondary-gold);
+            color: var(--primary-blue);
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button i {
+            margin-right: 8px;
+        }
+
+        .cta-button:hover {
+            background-color: #e6c34f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .secondary-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .hero-video {
+            width: 100%;
+            margin-top: 2rem;
+            animation: fadeIn 1s ease 0.5s both;
+            z-index: 1;
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            transform: perspective(1000px) rotateX(2deg);
+            transition: var(--transition);
+            position: relative;
+            background: #000;
+        }
+
+        .video-container:hover {
+            transform: perspective(1000px) rotateX(0);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .video-play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-play-button:hover {
+            background: var(--secondary-gold);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 220px;
+            border: none;
+            display: none;
+        }
+
+        .video-container.active iframe {
+            display: block;
+        }
+
+        .video-container.active .video-thumbnail,
+        .video-container.active .video-play-button {
+            display: none;
+        }
+
+        /* Sections Common Styles */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-gold));
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--light-blue);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--accent-blue));
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .about-card h3 i {
+            margin-right: 12px;
+            color: var(--secondary-gold);
+            font-size: 1.6rem;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .culture-item {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: var(--white);
+            padding: 1.2rem 0.8rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .culture-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 20px rgba(26, 54, 93, 0.3);
+        }
+
+        .culture-item i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .vision-mission h4 {
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+        }
+
+        .vision-mission ul {
+            padding-left: 1.2rem;
+        }
+
+        .vision-mission li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+
+        .vision-mission li::before {
+            content: '✓';
+            color: var(--secondary-gold);
+            font-weight: bold;
+            position: absolute;
+            left: -1.2rem;
+        }
+
+        /* Products Section */
+        .products {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+        }
+
+        .products-tabs {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tab-buttons {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 2rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            margin: 0.25rem 0;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .tab-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.2);
+        }
+
+        .tab-btn:not(.active):hover {
+            background-color: var(--light-blue);
+            transform: translateX(5px);
+        }
+
+        .tab-content {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .tab-pane {
+            display: none;
+            padding: 2rem;
+        }
+
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .product-category {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background-color: var(--light-gray);
+            transition: var(--transition);
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .product-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--secondary-gold);
+        }
+
+        .product-category h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .product-category h4 i {
+            margin-right: 12px;
+            color: var(--secondary-gold);
+            font-size: 1.4rem;
+        }
+
+        .product-category ul {
+            padding-left: 1.2rem;
+        }
+
+        .product-category li {
+            margin-bottom: 0.6rem;
+            position: relative;
+        }
+
+        .product-category li::before {
+            content: '•';
+            color: var(--accent-blue);
+            font-weight: bold;
+            position: absolute;
+            left: -1rem;
+        }
+
+        /* Partners Section */
+        .partners {
+            background-color: var(--light-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partners::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .partners-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .partner-logos {
+            display: flex;
+            animation: slide 40s linear infinite;
+        }
+
+        .partner-logo {
+            flex: 0 0 auto;
+            width: 160px;
+            height: 90px;
+            margin: 0 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Contact Section - Updated with Maps */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: var(--white);
+        }
+
+        .contact .section-header h2 {
+            color: var(--white);
+        }
+
+        .contact .section-header h2::after {
+            background: linear-gradient(90deg, var(--white), var(--secondary-gold));
+        }
+
+        .contact .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info h3 i {
+            margin-right: 10px;
+            color: var(--secondary-gold);
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-item i {
+            margin-right: 12px;
+            color: var(--secondary-gold);
+            font-size: 1.2rem;
+            margin-top: 3px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 0.3rem;
+            color: var(--white);
+        }
+
+        .contact-item a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item a:hover {
+            color: var(--secondary-gold);
+        }
+
+        .maps-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            height: 100%;
+            min-height: 350px;
+        }
+
+        .maps-iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 5% 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+            color: var(--secondary-gold);
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-gold);
+            color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Floating Action Button for Mobile */
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-gold), #e6c34f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 768px) {
+            html {
+                font-size: 17px;
+            }
+            
+            .nav-menu {
+                display: flex;
+                position: static;
+                flex-direction: row;
+                background: transparent;
+                backdrop-filter: none;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+                width: auto;
+            }
+            
+            .nav-toggle {
+                display: none;
+            }
+            
+            .nav-menu a {
+                padding: 0.5rem 1rem;
+                margin: 0 0.3rem;
+            }
+            
+            .hero {
+                flex-direction: row;
+                align-items: center;
+                padding: 8rem 5% 4rem;
+            }
+            
+            .hero-content {
+                flex: 1;
+                padding-right: 3rem;
+            }
+            
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .hero-actions {
+                flex-direction: row;
+            }
+            
+            .hero-video {
+                flex: 1;
+                margin-top: 0;
+            }
+            
+            .video-container iframe,
+            .video-thumbnail {
+                height: 280px;
+            }
+            
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tab-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .tab-btn {
+                margin: 0 0.5rem;
+                justify-content: center;
+            }
+            
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .partner-logo {
+                width: 180px;
+                height: 100px;
+            }
+            
+            .maps-iframe {
+                min-height: 400px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .about-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .video-container iframe,
+            .video-thumbnail {
+                height: 315px;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .maps-iframe {
+                min-height: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-shield-alt logo-icon"></i>
+                    SEMIDANG PUTRAMANDIRI
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#about"><i class="fas fa-building"></i> Tentang Kami</a></li>
+                <li><a href="#products"><i class="fas fa-box-open"></i> Produk</a></li>
+                <li><a href="#partners"><i class="fas fa-handshake"></i> Mitra</a></li>
+                <li><a href="#contact"><i class="fas fa-phone-alt"></i> Kontak</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i> Terpercaya Sejak 2024
+            </div>
+            <h1 class="hero-title">SEMIDANG PUTRAMANDIRI</h1>
+            <p class="hero-subtitle">Partner Terpercaya Anda untuk Solusi Asuransi dan Penjaminan yang Terintegrasi</p>
+            
+            <div class="hero-actions">
+                <button class="cta-button" id="watchVideoBtn">
+                    <i class="fas fa-play-circle"></i> Tonton Video Profil
+                </button>
+                <button class="secondary-button">
+                    <i class="fas fa-arrow-down"></i> Jelajahi Layanan
+                </button>
+            </div>
+        </div>
+        <div class="hero-video">
+            <div class="video-container" id="videoContainer">
+                <img src="https://img.youtube.com/vi/Y-aNTNfl4uE/maxresdefault.jpg" alt="Video Thumbnail" class="video-thumbnail">
+                <div class="video-play-button">
+                    <i class="fas fa-play"></i>
+                </div>
+                <iframe width="560" height="315" src="about:blank" 
+                        data-src="https://www.youtube.com/embed/Y-aNTNfl4uE?autoplay=1" 
+                        title="Company Profile Video" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <h2>Tentang Perusahaan</h2>
+            <p class="section-subtitle">Menjadi mitra terpercaya dengan solusi asuransi dan penjaminan yang komprehensif</p>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <h3><i class="fas fa-file-contract"></i> Legalitas Perusahaan</h3>
+                <p>PT Semidang Putramandiri adalah perusahaan yang berbadan hukum resmi dengan legalitas lengkap:</p>
+                <ul>
+                    <li>Akta Pendirian No. 01 tanggal 19 Februari 2024</li>
+                    <li>Pengesahan Kemenkumham No. AHU-0013777.AH.01.01.TAHUN 2024</li>
+                    <li>NPWP No. 03.966.652.4-024.000</li>
+                    <li>NIB No. 2002240397752</li>
+                </ul>
+            </div>
+            
+            <div class="about-card">
+                <h3><i class="fas fa-bullseye"></i> Visi & Misi</h3>
+                <div class="vision-mission">
+                    <h4>Visi:</h4>
+                    <p>Menjadi Perusahaan yang Handal, Profesional, dan Terpercaya</p>
+                    
+                    <h4>Misi:</h4>
+                    <ul>
+                        <li>Menjadi perusahaan yang dapat diandalkan</li>
+                        <li>Selalu menjaga kepuasan klien dan mitra</li>
+                        <li>Mampu bersaing dalam memberikan solusi terintegrasi</li>
+                        <li>Tepat waktu dan loyal terhadap kepentingan klien dan mitra</li>
+                        <li>Kredibilitas, kualitas dan profesional</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="about-card">
+                <h3><i class="fas fa-users"></i> Budaya Perusahaan</h3>
+                <div class="culture-grid">
+                    <div class="culture-item">
+                        <i class="fas fa-lightbulb"></i>
+                        INOVASI
+                    </div>
+                    <div class="culture-item">
+                        <i class="fas fa-gem"></i>
+                        INTEGRITAS
+                    </div>
+                    <div class="culture-item">
+                        <i class="fas fa-heart"></i>
+                        PEDULI
+                    </div>
+                    <div class="culture-item">
+                        <i class="fas fa-award"></i>
+                        KOMPETENSI
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="section-header">
+            <h2>Produk & Layanan Kami</h2>
+            <p class="section-subtitle">Solusi komprehensif untuk semua kebutuhan asuransi dan penjaminan Anda</p>
+        </div>
+        
+        <div class="products-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="insurance">
+                    <i class="fas fa-shield-alt"></i> Asuransi Umum
+                </button>
+                <button class="tab-btn" data-tab="suretyship">
+                    <i class="fas fa-file-signature"></i> Penjaminan
+                </button>
+                <button class="tab-btn" data-tab="custom-bond">
+                    <i class="fas fa-passport"></i> Custom Bond
+                </button>
+            </div>
+            
+            <div class="tab-content">
+                <div id="insurance" class="tab-pane active">
+                    <div class="product-category">
+                        <h4><i class="fas fa-hard-hat"></i> Engineering Insurance</h4>
+                        <ul>
+                            <li>CAR (Construction All Risks) Dry Risks (Pavement Road, Builder high risk, Airport)</li>
+                            <li>CAR (Construction All Risks) Wet Risks (Dam, Sea Port)</li>
+                            <li>CECR (Asuransi atas Pekerjaan-pekerjaan Teknik Sipil yang sudah selesai dibangun)</li>
+                            <li>EAR (Asuransi pemasangan/instalasi mesin-mesin pada site project)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="product-category">
+                        <h4><i class="fas fa-ship"></i> Marine Insurance</h4>
+                        <ul>
+                            <li>Marine Hull</li>
+                            <li>Marine Cargo</li>
+                            <li>P&I</li>
+                            <li>Builder Risks</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="product-category">
+                        <h4><i class="fas fa-building"></i> Property Insurance</h4>
+                        <ul>
+                            <li>PAR / IAR (Building Office, Apartment, Factory, Airport, Mal)</li>
+                            <li>EQ (Building Office, Apartment, Factory, Power Plants, Airport)</li>
+                            <li>MB (Asuransi mesin operasional)</li>
+                            <li>BI (Business Interruption)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="suretyship" class="tab-pane">
+                    <div class="product-category">
+                        <h4><i class="fas fa-file-contract"></i> Bank Garansi</h4>
+                        <ul>
+                            <li>Jaminan Penawaran</li>
+                            <li>Jaminan Pelaksanaan</li>
+                            <li>Jaminan Uang Muka</li>
+                            <li>Jaminan Pemeliharaan</li>
+                            <li>Jaminan Pembayaran (SP2D Akhir Tahun)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="product-category">
+                        <h4><i class="fas fa-handshake"></i> Surety Bond</h4>
+                        <ul>
+                            <li>Jaminan Penawaran</li>
+                            <li>Jaminan Pelaksanaan</li>
+                            <li>Jaminan Uang Muka</li>
+                            <li>Jaminan Pemeliharaan</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="custom-bond" class="tab-pane">
+                    <div class="product-category">
+                        <h4><i class="fas fa-passport"></i> Custom Bond</h4>
+                        <ul>
+                            <li>KABER</li>
+                            <li>KITE</li>
+                            <li>Import Sementara</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="partners">
+        <div class="section-header">
+            <h2>Mitra Kerja Kami</h2>
+            <p class="section-subtitle">Bekerja sama dengan institusi terpercaya untuk memberikan layanan terbaik</p>
+        </div>
+        
+        <div class="partners-slider">
+            <div class="partner-logos">
+                <div class="partner-logo">ASKRINDO</div>
+                <div class="partner-logo">SINARMAS</div>
+                <div class="partner-logo">MAXIMUS</div>
+                <div class="partner-logo">ASEI</div>
+                <div class="partner-logo">JAMKRINDO</div>
+                <div class="partner-logo">BANK MANDIRI</div>
+                <div class="partner-logo">BANK BCA</div>
+                <div class="partner-logo">BANK BJB</div>
+                <div class="partner-logo">ASKRINDO</div>
+                <div class="partner-logo">SINARMAS</div>
+                <div class="partner-logo">MAXIMUS</div>
+                <div class="partner-logo">ASEI</div>
+                <div class="partner-logo">JAMKRINDO</div>
+                <div class="partner-logo">BANK MANDIRI</div>
+                <div class="partner-logo">BANK BCA</div>
+                <div class="partner-logo">BANK BJB</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Updated with Maps -->
+    <section id="contact" class="contact">
+        <div class="section-header">
+            <h2>Hubungi Kami</h2>
+            <p class="section-subtitle">Kami siap membantu Anda dengan solusi terbaik untuk kebutuhan asuransi dan penjaminan</p>
+        </div>
+        
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3><i class="fas fa-info-circle"></i> Informasi Kontak</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Telepon:</strong>
+                        <a href="tel:+62818164888">+62 818-164-888</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email:</strong>
+                        <a href="mailto:spm@semidang.com">spm@semidang.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <strong>Website:</strong>
+                        <a href="https://www.semidang.com">www.semidang.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Alamat:</strong>
+                        Lippo Tower Holland Village Lt.50 Unit 5007<br>
+                        Jl. Leijen Suprapto Kav.60 No.1 Cempaka Putih<br>
+                        Jakarta Pusat 10510
+                    </div>
+                </div>
+            </div>
+            
+            <div class="maps-container">
+                <iframe class="maps-iframe" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.81956135072577!3d-6.194741395493371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5390897b759%3A0x6b45e67356080477!2sLippo%20Tower%20Holland%20Village!5e0!3m2!1sen!2sid!4v1643013957292!5m2!1sen!2sid" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-shield-alt"></i>
+                SEMIDANG PUTRAMANDIRI
+            </div>
+            <p class="footer-text">Your Trusted Insurance & Suretyship Partner. Memberikan solusi terbaik untuk kebutuhan asuransi dan penjaminan Anda sejak 2024.</p>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2024 PT Semidang Putramandiri. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fab">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script>
+        // Mobile Navigation Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    navToggle.classList.toggle('active');
+                });
+                
+                // Close mobile menu when clicking on a link
+                document.querySelectorAll('.nav-menu a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('active');
+                        navToggle.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Video Player Functionality
+            const videoContainer = document.getElementById('videoContainer');
+            const videoPlayButton = document.querySelector('.video-play-button');
+            const watchVideoBtn = document.getElementById('watchVideoBtn');
+            const videoThumbnail = document.querySelector('.video-thumbnail');
+            const videoIframe = videoContainer.querySelector('iframe');
+            
+            function playVideo() {
+                videoContainer.classList.add('active');
+                if (videoIframe.getAttribute('src') === 'about:blank') {
+                    videoIframe.setAttribute('src', videoIframe.getAttribute('data-src'));
+                }
+            }
+            
+            if (videoPlayButton) {
+                videoPlayButton.addEventListener('click', playVideo);
+            }
+            
+            if (videoThumbnail) {
+                videoThumbnail.addEventListener('click', playVideo);
+            }
+            
+            if (watchVideoBtn) {
+                watchVideoBtn.addEventListener('click', playVideo);
+            }
+            
+            // Tab functionality for products
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons and panes
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabPanes.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding pane
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Secondary button click
+            const secondaryButton = document.querySelector('.secondary-button');
+            if (secondaryButton) {
+                secondaryButton.addEventListener('click', () => {
+                    document.querySelector('#about').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            // FAB click
+            const fab = document.querySelector('.fab');
+            if (fab) {
+                fab.addEventListener('click', () => {
+                    document.querySelector('#contact').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.1)';
+                    header.style.padding = '0.5rem 0';
+                } else {
+                    header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.08)';
+                    header.style.padding = '0.8rem 0';
+                }
+            });
+            
+            // Animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.about-card, .product-category, .contact-info, .section-header').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
